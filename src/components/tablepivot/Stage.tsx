@@ -1,11 +1,12 @@
+import { createPortal } from "react-dom";
 import { Box } from "@orangesix/react/box";
 import { Modal } from "@orangesix/react/modal";
 import { Button } from "@orangesix/react/button";
 import { Select } from "@orangesix/react/select";
 import { useEffect, useMemo, useState } from "react";
-import { generateSales, jsonSize, type SaleRow } from "./data";
 import { TablePivot } from "@orangesix/react/tablepivot";
-import type { TablePivotLayout, TablePivotProps } from "@orangesix/react/tablepivot";
+import { generateSales, jsonSize, type SaleRow } from "./data";
+import type { TablePivotProps } from "@orangesix/react/tablepivot";
 
 type ScenarioLayout = Pick<TablePivotProps, "rows" | "columns" | "values" | "filters" | "sort" | "title">;
 
@@ -143,6 +144,7 @@ export function TablePivotStage() {
                     height={450}
                     id="pivotModal"
                     labels={labels}
+                    renderOverlay={content => createPortal(<div className="relative z-[3000]">{content}</div>, document.body)}
                     rows={layout.rows}
                     sort={layout.sort}
                     title={layout.title}

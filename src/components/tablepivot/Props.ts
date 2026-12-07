@@ -1,4 +1,5 @@
 export const tablepivotProps = [
+    { name: "renderOverlay", type: "(content: ReactNode) => ReactNode", description: "Renderização dos painéis de campos, visões e formatação. Permite usar o portal da aplicação para exibi-los fora do iframe, mantendo a grade no documento original." },
     { name: "conditionalFormatting", type: "TablePivotConditionalRule[]", description: "Regras numéricas por campo ou para todos os valores: comparação, limite ou intervalo, includeTotals e style (cores, negrito, itálico e sublinhado). A última regra correspondente tem prioridade." },
     { name: "data", type: "object[]", description: "Registros do pivot. Sem limite de tamanho de licença: o motor é o Perspective (WASM), carregado só nas telas com pivot." },
     { name: "rows / columns", type: "string[]", description: "Campos agrupados nas linhas (na ordem da hierarquia) e nas colunas." },
